@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Application\Common\" />
+    <Folder Include="Application\Features\Customers\DTOs\" />
+    <Folder Include="Application\Features\Customers\Validators\" />
+    <Folder Include="Application\Features\Dashboard\DTOs\" />
+    <Folder Include="Application\Features\Payments\DTOs\" />
+    <Folder Include="Application\Features\Payments\Validators\" />
+    <Folder Include="Application\Features\Reports\DTOs\" />
+    <Folder Include="Application\Features\Reservations\DTOs\" />
+    <Folder Include="Application\Features\Reservations\Validators\" />
+    <Folder Include="Application\Features\Rooms\DTOs\" />
+    <Folder Include="Application\Features\Rooms\Validators\" />
+    <Folder Include="Domain\Enums\" />
+    <Folder Include="Domain\Exceptions\" />
+    <Folder Include="Domain\ValueObjects\" />
+    <Folder Include="Infrastructure\Persistence\Migrations\" />
+    <Folder Include="Presentation\Controls\" />
+    <Folder Include="Presentation\Resources\" />
+    <Folder Include="Presentation\Services\" />
+    <Folder Include="Tests\Integration\" />
+    <Folder Include="Tests\Unit\Application\" />
+    <Folder Include="Tests\Unit\Domain\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageReference Include="MaterialSkin3" Version="1.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
