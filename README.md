@@ -1,7 +1,7 @@
 # Hotel Reservation Management System
 
 <p align="center">
-  <img src="AD_CW01_WinForm/Logo.png"
+  <img src="AD_CW01_Winform/Logo.png"
        alt="Hotel Management System"
        width="50%">
 </p>
