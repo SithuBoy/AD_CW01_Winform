@@ -180,7 +180,7 @@ Before running the application, install:
 **1. Clone the repository**
 
 ```bash
-https://github.com/SithuBoy/AD_CW01_SmartStay.git
+https://github.com/SithuBoy/AD_CW01_Winform.git
 ```
 
 **2. Open the solution**
