@@ -10,6 +10,7 @@ namespace AD_CW01_Winform.Infrastructure.Persistence
         public DbSet<Customer> Customers => Set<Customer>();
         public DbSet<CustomerContact> CustomerContacts => Set<CustomerContact>();
         public DbSet<Administrator> Administrators => Set<Administrator>();
+        public DbSet<RoomType> RoomTypes => Set<RoomType>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
