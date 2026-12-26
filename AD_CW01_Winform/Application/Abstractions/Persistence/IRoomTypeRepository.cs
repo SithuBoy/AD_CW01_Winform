@@ -4,7 +4,7 @@ using System.Text;
 
 namespace AD_CW01_Winform.Application.Abstractions.Persistence
 {
-    internal interface IRoomTypeRepository
+    public interface IRoomTypeRepository
     {
         Task<List<RoomType>> GetAllAsync(CancellationToken cancellationToken = default);
 

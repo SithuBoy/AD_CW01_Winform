@@ -4,7 +4,7 @@ using System.Text;
 
 namespace AD_CW01_Winform.Domain.Entities
 {
-    internal class CustomerContact
+    public class CustomerContact
     {
         public int ContactId { get; set; }
         public int UserId { get; set; }

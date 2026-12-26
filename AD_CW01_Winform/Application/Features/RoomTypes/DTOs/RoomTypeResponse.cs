@@ -8,7 +8,6 @@ namespace AD_CW01_Winform.Application.Features.RoomTypes.DTOs
     internal class RoomTypeResponse
     {
         public int RoomTypeId { get; set; }
-
         public string RoomTypeName { get; set; } = string.Empty;
         public RoomTypeStatus Status { get; set; }
     }

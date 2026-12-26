@@ -30,12 +30,13 @@
         {
             panel1 = new Panel();
             label1 = new Label();
-            label2 = new Label();
             label3 = new Label();
             txtRoomType = new MaterialSkin3.Controls.MaterialTextBox2();
             btnSave = new Button();
             btnClear = new Button();
-            listRoomTypes = new ListView();
+            radActive = new MaterialSkin3.Controls.MaterialRadioButton();
+            radInactive = new MaterialSkin3.Controls.MaterialRadioButton();
+            listRoomTypes = new ListBox();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -47,7 +48,7 @@
             panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(502, 39);
+            panel1.Size = new Size(560, 39);
             panel1.TabIndex = 0;
             // 
             // label1
@@ -60,17 +61,6 @@
             label1.Size = new Size(177, 20);
             label1.TabIndex = 0;
             label1.Text = "Manage Room Types";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Microsoft Sans Serif", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.ForeColor = SystemColors.AppWorkspace;
-            label2.Location = new Point(22, 217);
-            label2.Name = "label2";
-            label2.Size = new Size(194, 30);
-            label2.TabIndex = 1;
-            label2.Text = "Search, Add, Update Room Types.\r\nDelete may not be allowed.";
             // 
             // label3
             // 
@@ -110,44 +100,86 @@
             txtRoomType.TabStop = false;
             txtRoomType.TextAlign = HorizontalAlignment.Left;
             txtRoomType.TrailingIcon = null;
+            txtRoomType.UseAccent = false;
             txtRoomType.UseSystemPasswordChar = false;
             // 
             // btnSave
             // 
             btnSave.ForeColor = SystemColors.Highlight;
-            btnSave.Location = new Point(184, 155);
+            btnSave.Location = new Point(184, 175);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(88, 32);
+            btnSave.Size = new Size(88, 42);
             btnSave.TabIndex = 4;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // btnClear
             // 
             btnClear.ForeColor = SystemColors.WindowFrame;
-            btnClear.Location = new Point(22, 155);
+            btnClear.Location = new Point(184, 223);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(88, 32);
+            btnClear.Size = new Size(88, 42);
             btnClear.TabIndex = 4;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
+            // 
+            // radActive
+            // 
+            radActive.AutoSize = true;
+            radActive.Checked = true;
+            radActive.Depth = 0;
+            radActive.ForeColor = Color.Green;
+            radActive.Location = new Point(22, 175);
+            radActive.Margin = new Padding(0);
+            radActive.MouseLocation = new Point(-1, -1);
+            radActive.MouseState = MaterialSkin3.MouseState.HOVER;
+            radActive.Name = "radActive";
+            radActive.Ripple = true;
+            radActive.Size = new Size(81, 37);
+            radActive.TabIndex = 6;
+            radActive.TabStop = true;
+            radActive.Text = "Active";
+            radActive.UseMnemonic = false;
+            radActive.UseVisualStyleBackColor = true;
+            // 
+            // radInactive
+            // 
+            radInactive.AutoSize = true;
+            radInactive.Depth = 0;
+            radInactive.ForeColor = Color.DarkRed;
+            radInactive.Location = new Point(22, 223);
+            radInactive.Margin = new Padding(0);
+            radInactive.MouseLocation = new Point(-1, -1);
+            radInactive.MouseState = MaterialSkin3.MouseState.HOVER;
+            radInactive.Name = "radInactive";
+            radInactive.Ripple = true;
+            radInactive.Size = new Size(92, 37);
+            radInactive.TabIndex = 6;
+            radInactive.TabStop = true;
+            radInactive.Text = "Inactive";
+            radInactive.UseMnemonic = false;
+            radInactive.UseVisualStyleBackColor = true;
             // 
             // listRoomTypes
             // 
-            listRoomTypes.Location = new Point(301, 71);
+            listRoomTypes.FormattingEnabled = true;
+            listRoomTypes.Location = new Point(310, 90);
             listRoomTypes.Name = "listRoomTypes";
-            listRoomTypes.Size = new Size(189, 173);
-            listRoomTypes.TabIndex = 5;
-            listRoomTypes.UseCompatibleStateImageBehavior = false;
+            listRoomTypes.Size = new Size(238, 184);
+            listRoomTypes.TabIndex = 7;
+            listRoomTypes.SelectedIndexChanged += listRoomTypes_SelectedIndexChanged;
             // 
             // frmRoomTypes
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
-            ClientSize = new Size(502, 256);
+            ClientSize = new Size(560, 298);
             Controls.Add(listRoomTypes);
-            Controls.Add(label2);
+            Controls.Add(radInactive);
+            Controls.Add(radActive);
             Controls.Add(btnClear);
             Controls.Add(btnSave);
             Controls.Add(txtRoomType);
@@ -157,7 +189,7 @@
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Margin = new Padding(4);
             Name = "frmRoomTypes";
-            Text = "Manage Room Types";
+            StartPosition = FormStartPosition.CenterScreen;
             Load += frmRoomTypes_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -168,12 +200,13 @@
         #endregion
 
         private Panel panel1;
-        private Label label2;
         private Label label1;
         private Label label3;
         private MaterialSkin3.Controls.MaterialTextBox2 txtRoomType;
         private Button btnSave;
         private Button btnClear;
-        private ListView listRoomTypes;
+        private MaterialSkin3.Controls.MaterialRadioButton radActive;
+        private MaterialSkin3.Controls.MaterialRadioButton radInactive;
+        private ListBox listRoomTypes;
     }
 }

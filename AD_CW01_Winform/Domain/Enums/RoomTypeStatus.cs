@@ -4,5 +4,5 @@ using System.Text;
 
 namespace AD_CW01_Winform.Domain.Enums
 {
-    internal enum RoomTypeStatus { Active, Inactive }
+    public enum RoomTypeStatus { Active, Inactive }
 }

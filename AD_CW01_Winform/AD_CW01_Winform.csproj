@@ -23,7 +23,6 @@
     <Folder Include="Domain\Exceptions\" />
     <Folder Include="Domain\ValueObjects\" />
     <Folder Include="Infrastructure\Persistence\Migrations\" />
-    <Folder Include="Presentation\Controls\" />
     <Folder Include="Presentation\Resources\" />
     <Folder Include="Presentation\Services\" />
     <Folder Include="Tests\Integration\" />

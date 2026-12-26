@@ -4,7 +4,7 @@ using System.Text;
 
 namespace AD_CW01_Winform.Domain.Entities
 {
-    internal abstract class UserAccount
+    public abstract class UserAccount
     {
         public int UserId { get; set; }
         public string Username { get; set; } = string.Empty;
