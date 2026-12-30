@@ -4,6 +4,7 @@ using AD_CW01_Winform.Application.Features.Rooms.Validators;
 using AD_CW01_Winform.Domain.Enums;
 using AD_CW01_Winform.Infrastructure.Persistence;
 using AD_CW01_Winform.Presentation.Controls;
+using MaterialSkin3.Controls;
 
 namespace AD_CW01_Winform.Presentation.Forms.Admin
 {
@@ -16,6 +17,9 @@ namespace AD_CW01_Winform.Presentation.Forms.Admin
         public frmRooms()
         {
             InitializeComponent();
+            comAvalStatus.UseAccent = false;
+            comRoomType.UseAccent = false;
+
         }
 
         private void btnRoomTypes_Click(object sender, EventArgs e)
@@ -191,6 +195,13 @@ namespace AD_CW01_Winform.Presentation.Forms.Admin
 
         private async void btnSave_Click(object sender, EventArgs e)
         {
+            if(string.IsNullOrWhiteSpace(txtRoomNo.Text) || string.IsNullOrWhiteSpace(txtCapacity.Text) 
+                || string.IsNullOrWhiteSpace(txtPrice.Text) || comRoomType.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please fill in all required fields.");
+                return;
+            }
+
             await SaveRoomAsync();
         }
 

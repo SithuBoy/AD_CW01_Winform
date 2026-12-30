@@ -57,7 +57,7 @@
             // 
             // sidebarPanel
             // 
-            sidebarPanel.BackColor = Color.FromArgb(255, 243, 217);
+            sidebarPanel.BackColor = Color.FromArgb(151, 187, 249);
             sidebarPanel.Controls.Add(btnReports);
             sidebarPanel.Controls.Add(btnReservations);
             sidebarPanel.Controls.Add(btnPayments);
@@ -273,7 +273,7 @@
             // 
             // topPanel
             // 
-            topPanel.BackColor = Color.FromArgb(255, 243, 217);
+            topPanel.BackColor = Color.FromArgb(151, 187, 249);
             topPanel.Controls.Add(pictureBox2);
             topPanel.Controls.Add(lblUser);
             topPanel.Controls.Add(btnLogout);

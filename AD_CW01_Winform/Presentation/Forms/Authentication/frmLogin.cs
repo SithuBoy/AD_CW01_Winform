@@ -5,7 +5,12 @@ using AD_CW01_Winform.Infrastructure.Persistence;
 using AD_CW01_Winform.Infrastructure.Security;
 using AD_CW01_Winform.Presentation.Forms.Admin;
 using AD_CW01_Winform.Presentation.Forms.Customer;
+using Material3.WinForms.Drawing;
 using MaterialSkin3;
+using Material3;
+using Material3.WinForms;
+using Material3.WinForms.Theming;
+using Material3.Core;
 
 namespace AD_CW01_Winform.Presentation.Forms.Authentication
 {
@@ -15,18 +20,22 @@ namespace AD_CW01_Winform.Presentation.Forms.Authentication
         {
             InitializeComponent();
 
+            #region Material3 Themeing
+            
+                #endregion
+
             #region MaterialSkin Themeing
-            var materialSkinManager = MaterialSkinManager.Instance;
+            //var materialSkinManager = MaterialSkinManager.Instance;
 
-            materialSkinManager.Theme = MaterialSkinManager.Themes.LIGHT;
+            //materialSkinManager.Theme = MaterialSkinManager.Themes.LIGHT;
 
-            materialSkinManager.ColorScheme = new ColorScheme(
-                Primary.Blue800,
-                Primary.Blue900,
-                Primary.Blue500,
-                Accent.Amber400,
-                TextShade.WHITE
-            );
+            //materialSkinManager.ColorScheme = new ColorScheme(
+            //    Primary.Blue800,
+            //    Primary.Blue900,
+            //    Primary.Blue500,
+            //    Accent.Amber400,
+            //    TextShade.WHITE
+            //);
             #endregion
         }
 
@@ -40,7 +49,12 @@ namespace AD_CW01_Winform.Presentation.Forms.Authentication
         {
             lblStatus.Visible = true;
             lblStatus.Text = "Authenticating...";
+            await loginMethod();
+            lblStatus.Visible = false;
+        }
 
+        private async Task<int> loginMethod()
+        {
             using var context = DatabaseContextFactory.Create();
 
             var repository = new AuthenticationRepository(context);
@@ -60,7 +74,9 @@ namespace AD_CW01_Winform.Presentation.Forms.Authentication
             if (result is null)
             {
                 MessageBox.Show("Invalid username or password.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                lblStatus.Visible = false;
+                txtUsername01.Focus();
+                return 0;
             }
 
             lblStatus.Text = "Authentication Successful!";
@@ -78,7 +94,7 @@ namespace AD_CW01_Winform.Presentation.Forms.Authentication
                 this.Hide();
             }
 
-            lblStatus.Visible = false;
+            return 0;
         }
 
         private void frmLogin_FormClosing(object sender, FormClosingEventArgs e)

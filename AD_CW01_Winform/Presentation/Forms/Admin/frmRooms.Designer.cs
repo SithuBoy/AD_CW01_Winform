@@ -33,7 +33,6 @@
             flpRooms = new FlowLayoutPanel();
             panel1 = new Panel();
             txtSearchRoom = new MaterialSkin3.Controls.MaterialTextBox2();
-            btnSearchRooms = new MaterialSkin3.Controls.MaterialFloatingActionButton();
             materialCard2 = new MaterialSkin3.Controls.MaterialCard();
             btnRoomTypes = new MaterialSkin3.Controls.MaterialButton();
             label1 = new Label();
@@ -48,6 +47,7 @@
             txtCapacity = new MaterialSkin3.Controls.MaterialTextBox2();
             txtRoomNo = new MaterialSkin3.Controls.MaterialTextBox2();
             label2 = new Label();
+            btnSearchRooms = new MaterialSkin3.Controls.MaterialButton();
             tableLayoutPanel1.SuspendLayout();
             materialCard1.SuspendLayout();
             panel1.SuspendLayout();
@@ -100,8 +100,8 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(txtSearchRoom);
             panel1.Controls.Add(btnSearchRooms);
+            panel1.Controls.Add(txtSearchRoom);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(14, 14);
             panel1.Name = "panel1";
@@ -119,7 +119,7 @@
             txtSearchRoom.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
             txtSearchRoom.HideSelection = true;
             txtSearchRoom.Hint = "Search with Room No.";
-            txtSearchRoom.LeadingIcon = null;
+            txtSearchRoom.LeadingIcon = Properties.Resources.search;
             txtSearchRoom.Location = new Point(6, 9);
             txtSearchRoom.MaxLength = 32767;
             txtSearchRoom.MouseState = MaterialSkin3.MouseState.OUT;
@@ -139,19 +139,6 @@
             txtSearchRoom.TrailingIcon = null;
             txtSearchRoom.UseAccent = false;
             txtSearchRoom.UseSystemPasswordChar = false;
-            // 
-            // btnSearchRooms
-            // 
-            btnSearchRooms.Depth = 0;
-            btnSearchRooms.Icon = Properties.Resources.search;
-            btnSearchRooms.Location = new Point(426, 3);
-            btnSearchRooms.MouseState = MaterialSkin3.MouseState.HOVER;
-            btnSearchRooms.Name = "btnSearchRooms";
-            btnSearchRooms.Size = new Size(56, 56);
-            btnSearchRooms.TabIndex = 1;
-            btnSearchRooms.Text = "materialFloatingActionButton1";
-            btnSearchRooms.UseVisualStyleBackColor = true;
-            btnSearchRooms.Click += btnSearchRooms_Click;
             // 
             // materialCard2
             // 
@@ -200,9 +187,9 @@
             label1.ForeColor = Color.FromArgb(24, 116, 208);
             label1.Location = new Point(5, 13);
             label1.Name = "label1";
-            label1.Size = new Size(175, 25);
+            label1.Size = new Size(84, 25);
             label1.TabIndex = 0;
-            label1.Text = "Manage Rooms";
+            label1.Text = "Rooms";
             // 
             // materialCard3
             // 
@@ -428,10 +415,32 @@
             label2.TabIndex = 0;
             label2.Text = "Room Details";
             // 
+            // btnSearchRooms
+            // 
+            btnSearchRooms.AutoSize = false;
+            btnSearchRooms.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            btnSearchRooms.Density = MaterialSkin3.Controls.MaterialButton.MaterialButtonDensity.Default;
+            btnSearchRooms.Depth = 0;
+            btnSearchRooms.HighEmphasis = true;
+            btnSearchRooms.Icon = null;
+            btnSearchRooms.Location = new Point(427, 9);
+            btnSearchRooms.Margin = new Padding(4, 6, 4, 6);
+            btnSearchRooms.MouseState = MaterialSkin3.MouseState.HOVER;
+            btnSearchRooms.Name = "btnSearchRooms";
+            btnSearchRooms.NoAccentTextColor = Color.Empty;
+            btnSearchRooms.Size = new Size(92, 47);
+            btnSearchRooms.TabIndex = 1;
+            btnSearchRooms.Text = "Search";
+            btnSearchRooms.Type = MaterialSkin3.Controls.MaterialButton.MaterialButtonType.Contained;
+            btnSearchRooms.UseAccentColor = false;
+            btnSearchRooms.UseVisualStyleBackColor = true;
+            btnSearchRooms.Click += btnSearchRooms_Click;
+            // 
             // frmRooms
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.GradientActiveCaption;
             ClientSize = new Size(1083, 632);
             Controls.Add(tableLayoutPanel1);
             Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -456,7 +465,6 @@
         private MaterialSkin3.Controls.MaterialCard materialCard1;
         private Panel panel1;
         private MaterialSkin3.Controls.MaterialTextBox2 txtSearchRoom;
-        private MaterialSkin3.Controls.MaterialFloatingActionButton btnSearchRooms;
         private MaterialSkin3.Controls.MaterialCard materialCard2;
         private MaterialSkin3.Controls.MaterialButton btnRoomTypes;
         private Label label1;
@@ -472,5 +480,6 @@
         private Button btnSave;
         private Button btnClear;
         private FlowLayoutPanel flpRooms;
+        private MaterialSkin3.Controls.MaterialButton btnSearchRooms;
     }
 }

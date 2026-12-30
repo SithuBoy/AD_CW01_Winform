@@ -37,12 +37,14 @@
             radActive = new MaterialSkin3.Controls.MaterialRadioButton();
             radInactive = new MaterialSkin3.Controls.MaterialRadioButton();
             listRoomTypes = new ListBox();
+            panel2 = new Panel();
             panel1.SuspendLayout();
+            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
             // 
-            panel1.BackColor = SystemColors.ScrollBar;
+            panel1.BackColor = SystemColors.ActiveCaption;
             panel1.Controls.Add(label1);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
@@ -106,9 +108,9 @@
             // btnSave
             // 
             btnSave.ForeColor = SystemColors.Highlight;
-            btnSave.Location = new Point(184, 175);
+            btnSave.Location = new Point(466, 6);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(88, 42);
+            btnSave.Size = new Size(88, 43);
             btnSave.TabIndex = 4;
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = true;
@@ -117,9 +119,9 @@
             // btnClear
             // 
             btnClear.ForeColor = SystemColors.WindowFrame;
-            btnClear.Location = new Point(184, 223);
+            btnClear.Location = new Point(372, 6);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(88, 42);
+            btnClear.Size = new Size(88, 43);
             btnClear.TabIndex = 4;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = true;
@@ -171,17 +173,27 @@
             listRoomTypes.TabIndex = 7;
             listRoomTypes.SelectedIndexChanged += listRoomTypes_SelectedIndexChanged;
             // 
+            // panel2
+            // 
+            panel2.BackColor = SystemColors.ActiveCaption;
+            panel2.Controls.Add(btnSave);
+            panel2.Controls.Add(btnClear);
+            panel2.Dock = DockStyle.Bottom;
+            panel2.Location = new Point(0, 295);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(560, 56);
+            panel2.TabIndex = 8;
+            // 
             // frmRoomTypes
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Window;
-            ClientSize = new Size(560, 298);
+            ClientSize = new Size(560, 351);
+            Controls.Add(panel2);
             Controls.Add(listRoomTypes);
             Controls.Add(radInactive);
             Controls.Add(radActive);
-            Controls.Add(btnClear);
-            Controls.Add(btnSave);
             Controls.Add(txtRoomType);
             Controls.Add(label3);
             Controls.Add(panel1);
@@ -193,6 +205,7 @@
             Load += frmRoomTypes_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            panel2.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -208,5 +221,6 @@
         private MaterialSkin3.Controls.MaterialRadioButton radActive;
         private MaterialSkin3.Controls.MaterialRadioButton radInactive;
         private ListBox listRoomTypes;
+        private Panel panel2;
     }
 }
